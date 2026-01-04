@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+  <h2>Teacher Dashboard — {{ teacher.user.username }}</h2>
+  {% if groups_with_exams %}
+    {% for item in groups_with_exams %}
+      <section>
+        <h3>Group: {{ item.group.name }}</h3>
+        <p>Students: {{ item.group.students.count }}</p>
+        <h4>Exams</h4>
+        <ul>
+          {% for exmeta in item.exams %}
+            {% with ex=exmeta.exam %}
+              <li>
+                {{ ex.title|default:"Exam "|add:ex.pk }} — duration {{ ex.duration_minutes }}m — {% if ex.is_active %}Active{% else %}Inactive{% endif %}
+                — <a href="{% url 'teacher_exam_reports' ex.pk %}">Reports</a>
+                <div style="display:inline; margin-left:0.6rem;" class="release-controls">
+                  <input type="hidden" id="exam-id-{{ ex.pk }}" value="{{ ex.pk }}">
+                  <button class="btn release-btn" data-exam-id="{{ ex.pk }}" data-url="{% url 'teacher_exam_release' ex.pk %}">Generate reports</button>
+                </div>
+                {% if exmeta.report_released %}
+                  <span class="badge badge-success" id="reports-badge-{{ ex.pk }}">Released ({{ exmeta.reports_count }})</span>
+                {% elif exmeta.reports_count > 0 %}
+                  <span class="badge" id="reports-badge-{{ ex.pk }}">Pending ({{ exmeta.reports_count }})</span>
+                {% else %}
+                  <span class="badge" id="reports-badge-{{ ex.pk }}"></span>
+                {% endif %}
+              </li>
+            {% endwith %}
+          {% empty %}
+            <li>No exams for this group</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  {% else %}
+    <p>You have no groups yet.</p>
+  {% endif %}
+
+  <!-- Confirmation modal for generating reports -->
+  <div id="confirm-modal" class="modal" style="display:none; position:fixed; left:0; top:0; right:0; bottom:0; background:rgba(0,0,0,0.4);">
+    <div style="background:#fff; width:90%; max-width:400px; margin:8% auto; padding:1rem; border-radius:6px;">
+      <p id="confirm-modal-msg">Generate reports?</p>
+      <div style="text-align:right;">
+        <button id="confirm-no" class="btn">Cancel</button>
+        <button id="confirm-yes" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include JS for async release -->
+  <script src="{% static 'core/reports.js' %}"></script>
+{% endblock %}

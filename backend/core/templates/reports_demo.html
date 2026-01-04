@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Demo reports{% endblock %}
+{% block content %}
+  <link rel="stylesheet" href="{% static 'core/reports.css' %}">
+  <div class="hero">
+    <h1>Public Demo Reports</h1>
+    <p class="lead">This is a public, anonymized demo of the exam reports page. Real student data is private and only visible to authorized teachers.</p>
+    <div class="summary">
+      <strong>Exam:</strong> {{ summary.exam_title }} &nbsp; • &nbsp; <strong>Students:</strong> {{ summary.total_students }} &nbsp; • &nbsp; <strong>Avg score:</strong> {{ summary.average_score|floatformat:1 }}
+    </div>
+  </div>
+
+  <div class="reports-table-wrapper demo">
+    <table class="reports-table">
+      <thead>
+        <tr><th>#</th><th>Student</th><th>Correct</th><th>Incorrect</th><th>Score</th></tr>
+      </thead>
+      <tbody>
+        {% for r in sample %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ r.student }}</td>
+            <td>{{ r.correct }}</td>
+            <td>{{ r.incorrect }}</td>
+            <td>{{ r.score }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">Tip: To see real reports, sign in as a teacher — teacher reports are private by design.</p>
+{% endblock %}

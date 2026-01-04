@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Exams{% endblock %}
+{% block content %}
+  <h2>Available Exams</h2>
+  {% if exams %}
+    <ul>
+      {% for e in exams %}
+        <li>
+          <strong>{% if e.title %}{{ e.title }}{% else %}Exam {{ e.pk }}{% endif %}</strong>
+          {% if e.opens_at %} (opens at {{ e.opens_at }}){% endif %}
+          <form method="post" action="/exams/{{ e.id }}/start/" style="display:inline">
+            {% csrf_token %}
+            <button type="submit">Start</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No active exams.</p>
+  {% endif %}
+{% endblock %}

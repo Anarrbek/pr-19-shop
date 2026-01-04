@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}ProjectZSH{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">Home</a> |
+        <a href="/exams-ui/">Exams</a> |
+        <a href="/leaderboard/">Leaderboard</a> |
+        <a href="/reports/demo/">Reports (demo)</a> |
+        {% if request.user.is_authenticated %}
+          Hello, {{ request.user.username }}!
+          {% if is_teacher %} | <a href="/teacher/">Teacher dashboard</a>{% endif %}
+          <form method="post" action="/logout/" style="display:inline">{% csrf_token %}
+            <button type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a href="/login/">Login</a> | <a href="/register/student/">Register</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

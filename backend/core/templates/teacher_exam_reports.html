@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Reports — {{ exam.title|default:"Exam "|add:exam.pk }}{% endblock %}
+{% block content %}
+  <link rel="stylesheet" href="{% static 'core/reports.css' %}">
+  <h2>Reports for {{ exam.title|default:"Exam "|add:exam.pk }}</h2>
+  <form method="get" class="reports-search" role="search">
+    <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Search student username or name" aria-label="Search students">
+    <label for="date_from">From</label>
+    <input type="date" id="date_from" name="date_from" value="{{ date_from|default:'' }}">
+    <label for="date_to">To</label>
+    <input type="date" id="date_to" name="date_to" value="{{ date_to|default:'' }}">
+    <label for="sort">Sort</label>
+    <select name="sort" id="sort">
+      <option value="-created_at" {% if sort == '-created_at' %}selected{% endif %}>Newest</option>
+      <option value="created_at" {% if sort == 'created_at' %}selected{% endif %}>Oldest</option>
+      <option value="-score" {% if sort == '-score' %}selected{% endif %}>Score desc</option>
+      <option value="score" {% if sort == 'score' %}selected{% endif %}>Score asc</option>
+    </select>
+    <button type="submit">Search</button>
+    <a class="btn" href="{% url 'teacher_exam_reports_csv' exam.pk %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}">CSV</a>
+  </form>
+
+  {% if reports %}
+    <div class="reports-table-wrapper">
+      <table class="reports-table">
+        <thead><tr><th>Student</th><th>Correct</th><th>Incorrect</th><th>Score</th><th>Created</th></tr></thead>
+        <tbody>
+          {% for r in reports %}
+            <tr>
+              <td>{{ r.student.user.username }}{% if r.student.user.get_full_name %} ({{ r.student.user.get_full_name }}){% endif %}</td>
+              <td>{{ r.correct }}</td>
+              <td>{{ r.incorrect }}</td>
+              <td>{{ r.score }}</td>
+              <td>{{ r.created_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if paginator.num_pages > 1 %}
+      <nav class="pagination" aria-label="Page navigation">
+        <ul>
+          {% if page_obj.has_previous %}
+            <li class="prev"><a href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">&laquo; Previous</a></li>
+          {% else %}
+            <li class="prev disabled">&laquo; Previous</li>
+          {% endif %}
+
+          {% for p in paginator.page_range %}
+            {% if p == page_obj.number %}
+              <li class="current">{{ p }}</li>
+            {% else %}
+              <li><a href="?page={{ p }}{% if request.GET %}&{{ request.GET.urlencode }}{% endif %}">{{ p }}</a></li>
+          {% if page_obj.has_next %}
+            <li class="next"><a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">Next &raquo;</a></li>
+          {% else %}
+            <li class="next disabled">Next &raquo;</li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% endif %}
+
+  {% else %}
+    <p>No reports yet.</p>
+  {% endif %}
+{% endblock %}

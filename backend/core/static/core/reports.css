@@ -1,0 +1,18 @@
+.hero { padding: 1rem 0; border-bottom: 1px solid #eee; margin-bottom: 1rem; }
+.hero h1 { margin: 0 0 0.2rem 0; font-size: 1.6rem; }
+.hero .lead { color: #555; margin: 0 0 0.6rem 0; }
+.reports-table-wrapper { overflow-x: auto; margin-top: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); border-radius: 6px; }
+.reports-table { width: 100%; border-collapse: collapse; background: #fff; }
+.reports-table th, .reports-table td { padding: 0.8rem 1rem; border-bottom: 1px solid #eef2f6; text-align: left; }
+.reports-table thead th { background: linear-gradient(to bottom, #fbfdff, #f3f7fb); font-weight: 700; color: #0b3b6f; }
+.reports-table tbody tr:hover { background: #fafcff; }
+.btn { display: inline-block; padding: 0.4rem 0.8rem; background: #2b6cb0; color: #fff; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+.btn:disabled { opacity: 0.6; }
+.pagination ul { list-style: none; padding: 0; display: flex; gap: 0.5rem; margin-top: 1rem; }
+.pagination li { padding: 0.4rem 0.6rem; border: 1px solid #ddd; border-radius: 4px; }
+.pagination li.current { background: #2b6cb0; color: #fff; }
+.pagination li.disabled { color: #aaa; border-color: #f0f0f0; }
+.pagination a { text-decoration: none; color: inherit; }
+.reports-table-wrapper.demo { margin-bottom: 1rem; }
+.note { color: #666; font-size: 0.95rem; }
+@media (max-width: 640px) { .reports-table th, .reports-table td { padding: 0.5rem; } .pagination ul { flex-wrap: wrap; } }

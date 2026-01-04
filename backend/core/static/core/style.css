@@ -1,0 +1,26 @@
+body { font-family: Arial, Helvetica, sans-serif; color: #0b304f; margin: 0; padding: 0 1rem; }
+header nav { background: #fff; padding: 0.8rem 1rem; border-bottom: 1px solid #eee; }
+header nav a { color: #0b335e; margin-right: 0.6rem; text-decoration: none; }
+.hero { padding: 2rem 0 1rem; }
+.hero h1 { margin: 0 0 0.4rem 0; font-size: 1.8rem; }
+.hero .lead { color: #556; margin: 0 0 0.8rem; }
+.ctas .btn { margin-right: 0.6rem; }
+.features { margin-top: 1.2rem; }
+.features ul { list-style: disc; padding-left: 1.2rem; }
+footer { margin-top: 3rem; color: #777; font-size: 0.9rem; }
+.btn { background: #2b6cb0; color: #fff; padding: 0.5rem 0.8rem; border-radius: 4px; text-decoration: none; }
+.form-row { margin-bottom: 0.6rem; }
+input, select { padding: 0.4rem 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+.form-inline { display:flex; gap:0.6rem; align-items:center; }
+.container { max-width: 900px; margin: 0 auto; }
+
+/* Spinner inside buttons */
+.btn .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.6); border-top-color: rgba(255,255,255,1); border-radius: 50%; margin-left: 0.5rem; vertical-align: middle; animation: spin 0.8s linear infinite; }
+.btn.loading { opacity: 0.9; pointer-events: none; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Toast notifications */
+#toast-container { position: fixed; right: 1rem; bottom: 1rem; z-index: 2000; }
+.toast { background: #222; color: #fff; padding: 0.6rem 0.9rem; margin-top: 0.6rem; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); opacity: 0.98; }
+.toast.success { background: #20a020; }
+.toast.error { background: #c02020; }

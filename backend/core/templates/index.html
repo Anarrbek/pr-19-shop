@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}ProjectZSH — Главная{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>ProjectZSH — Платформа онлайн‑тестирования</h1>
+    <p class="lead">Проводите экзамены, анализируйте результаты и выдавайте отчёты автоматически.</p>
+    <p class="ctas">
+      <a class="btn" href="/exams-ui/">Посмотреть экзамены</a>
+      <a class="btn" href="/reports/demo/">Просмотреть демо отчёты</a>
+      <a class="btn" href="/register/student/">Зарегистрироваться</a>
+    </p>
+  </section>
+
+  <section class="features">
+    <h2>Особенности</h2>
+    <ul>
+      <li>Серверный таймер и авто‑финализация попыток</li>
+      <li>Рандомизация вопросов и ответов на попытку</li>
+      <li>Автоматическое формирование отчётов и CSV экспорт</li>
+      <li>Преподавательская панель и аналитика</li>
+    </ul>
+  </section>
+{% endblock %}

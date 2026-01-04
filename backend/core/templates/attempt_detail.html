@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Attempt{% endblock %}
+{% block content %}
+  <h2>Attempt {{ attempt.id }}</h2>
+  <div id="timer">Time left: <span id="time-val">{{ attempt.time_remaining_seconds }}</span> s</div>
+  {% if attempt.completed %}
+    {% if attempt.exam.report_released or request.user.is_staff or is_teacher %}
+      <p>This attempt is finished. Score: {{ attempt.score }}</p>
+    {% else %}
+      <p>This attempt is finished. Results will be published after the exam report is released.</p>
+    {% endif %}
+  {% else %}
+    <form id="answers-form">
+      {% csrf_token %}
+      <div id="questions">
+        {% for item in questions %}
+          <div class="question" data-id="{{ item.question.id }}">
+            <p>{{ item.question.text }}</p>
+            {% for ch in item.choices %}
+              <label><input type="radio" name="q_{{ item.question.id }}" value="{{ ch.id }}"> {{ ch.text }}</label><br>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <button id="submit-btn" type="button">Submit</button>
+    </form>
+  {% endif %}
+  <script src="{% static 'core/attempt.js' %}"></script>
+  <script>
+    const attemptId = {{ attempt.id }};
+    const initialRemaining = {{ attempt.time_remaining_seconds }};
+    initAttemptTimer(attemptId, initialRemaining);
+  </script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Registration — Student{% endblock %}
+{% block content %}
+  <div class="container">
+    <h2>Register as a Student</h2>
+    {% if errors %}
+      <ul style="color:red">
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <label>Username: <input name="username" value="{{ data.username|default:'' }}"></label>
+      </div>
+      <div class="form-row">
+        <label>Email: <input name="email" value="{{ data.email|default:'' }}"></label>
+      </div>
+      <div class="form-row">
+        <label>Password: <input type="password" name="password"></label>
+      </div>
+      <div class="form-row">
+        <label>Confirm password: <input type="password" name="password2"></label>
+      </div>
+      {% if groups %}
+      <div class="form-row">
+        <label>Group: <select name="group">
+          <option value="">(none)</option>
+          {% for g in groups %}
+            <option value="{{ g.id }}" {% if data.group == g.id|stringformat:'s' %}selected{% endif %}>{{ g.name }}</option>
+          {% endfor %}
+        </select></label>
+      </div>
+      {% endif %}
+      <div class="form-row">
+        <button class="btn" type="submit">Register</button>
+      </div>
+    </form>
+    <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+{% endblock %}
